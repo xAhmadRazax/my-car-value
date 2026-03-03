@@ -11,21 +11,14 @@ import {
   // UseInterceptors,
   // ClassSerializerInterceptor,
 } from '@nestjs/common';
-import { CreateUserDto } from '../auth/dtos/create-user.dto';
 import { UsersService } from './users.service';
 import { UpdateUser } from './dtos/update-user.dto';
-import { Serialize } from 'src/interceptors/serialize.interceptor';
-import { UserDto } from './dtos/user.dto';
+// import { Serialize } from 'src/interceptors/serialize.interceptor';
+// import { UserDto } from './dtos/user.dto';
 
 @Controller('user')
-@Serialize(UserDto)
 export class UsersController {
   constructor(private userService: UsersService) {}
-
-  @Post('/signup')
-  createUser(@Body() body: CreateUserDto) {
-    return this.userService.create(body.email, body.password);
-  }
 
   // @UseInterceptors(ClassSerializerInterceptor)
   // @UseInterceptors(new SerializeInterceptor(UserDto))
